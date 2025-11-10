@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conjugate Gradient Descent Optimizer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Conjugate Gradient Descent Optimizer</h1>
+        <p class="subtitle">Optimize your functions with guaranteed convergence in n iterations!</p>
+        
+        <div class="theory-section">
+            <h3>📚 Theory: Why CG Converges in n Iterations (For Convex Functions Only!)</h3>
+            <p><strong>✅ For convex quadratic functions</strong> f(x) = ½x<sup>T</sup>Ax + b<sup>T</sup>x + c where A is <strong>positive definite</strong>:</p>
+            <div class="formula">
+                The conjugate gradient method generates search directions that are A-conjugate:<br>
+                d<sub>i</sub><sup>T</sup> A d<sub>j</sub> = 0 for i ≠ j
+            </div>
+            <p>This orthogonality property ensures exact convergence in at most n steps for n-dimensional problems.</p>
+            
+            <p><strong>❌ For non-convex functions</strong> (indefinite or negative definite Hessian):</p>
+            <div class="formula" style="background: #fed7d7; border-left: 3px solid #e53e3e;">
+                CG will diverge or fail when d<sup>T</sup>Hd ≤ 0<br>
+                Example: f(x,y) = x² - y² has eigenvalues [2, -2] → divergence!
+            </div>
+            <p><strong>Key insight:</strong> CG assumes the function is a "bowl" (convex). For saddle points or "mountain passes", it will detect negative curvature and fail, which is the correct mathematical behavior!</p>
+        </div>
+
+        <div class="input-section">
+            <h3>🔧 Function Configuration</h3>
+            
+            <div class="example-buttons">
+                <button class="example-button" onclick="loadExample('quadratic2d')">2D Quadratic (Convex)</button>
+                <button class="example-button" onclick="loadExample('quadratic3d')">3D Quadratic (Convex)</button>
+                <button class="example-button" onclick="loadExample('rosenbrock')">Rosenbrock</button>
+                <button class="example-button" onclick="loadExample('beale')">Beale Function</button>
+                <button class="example-button" onclick="loadExample('himmelblau')">Himmelblau</button>
+            </div>
+            
+            <div class="input-group">
+                <label for="functionInput">Objective Function f(x, y):</label>
+                <textarea id="functionInput" placeholder="Enter function like: x^2 + y^2 or (x-1)^2 + 100*(y-x^2)^2">x^2 + y^2</textarea>
+            </div>
+            
+            <div style="display: flex; gap: 15px;">
+                <div class="input-group" style="flex: 1;">
+                    <label for="startX">Initial X:</label>
+                    <input type="number" id="startX" value="2" step="0.1">
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label for="startY">Initial Y:</label>
+                    <input type="number" id="startY" value="2" step="0.1">
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label for="tolerance">Tolerance:</label>
+                    <input type="number" id="tolerance" value="1e-6" step="1e-8">
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label for="maxIter">Max Iterations:</label>
+                    <input type="number" id="maxIter" value="50" min="1">
+                </div>
+            </div>
+            
+            <button onclick="optimizeFunction()">🚀 Optimize Function</button>
+            <button onclick="clearResults()">🗑️ Clear Results</button>
+        </div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h3>📊 Optimization Results</h3>
+            <div id="convergenceInfo"></div>
+            <div id="iterationTable"></div>
+            <div id="plotContainer" class="plot-container"></div>
+        </div>
+    </div>
+    <script src="./app.js"></script>
+</body>
+</html>
